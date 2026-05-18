@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "698218925263",
+    "project_id": "lexora-learning",
+    "storage_bucket": "lexora-learning.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:698218925263:android:66af72fd12e4cad2977bba",
+        "android_client_info": {
+          "package_name": "com.example.flutter_application_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSCuGQCKWnkpkYj50IY3d-ZJl6jDDDIyk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:698218925263:android:d2eec8e8594a44cf977bba",
+        "android_client_info": {
+          "package_name": "com.example.lexora_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDSCuGQCKWnkpkYj50IY3d-ZJl6jDDDIyk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
