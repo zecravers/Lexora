@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-
+import 'package:cloud_firestore/cloud_firestore.dart';
 import '../services/auth_service.dart';
 import '../theme/app_colors.dart';
 import 'main_navigation_page.dart';
@@ -68,6 +68,31 @@ class _RegisterPageState
           .updateDisplayName(
         nameController.text.trim(),
       );
+
+      try {
+
+        await FirebaseFirestore
+            .instance
+            .collection("users")
+            .doc(
+          credential.user!.uid,
+        )
+            .set({
+
+          "username":
+          usernameController.text.trim(),
+
+          "xp": 0,
+
+          "practiceScore": 0,
+        });
+
+      } catch (e) {
+
+        print(
+          "FIRESTORE ERROR: $e",
+        );
+      }
 
       if (!mounted) return;
 

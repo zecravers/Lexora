@@ -17,6 +17,9 @@ class PracticePage extends StatefulWidget {
 class _PracticePageState
     extends State<PracticePage> {
 
+  String selectedCategory =
+    "Literary";
+
   int score = 0;
 
   final firestoreService =
@@ -37,7 +40,14 @@ class _PracticePageState
     super.initState();
 
     questions =
-        List.from(questionData);
+        questionData.where(
+
+          (question) =>
+
+      question["category"] ==
+          selectedCategory,
+
+    ).toList();
 
     questions.shuffle(
       Random(),
@@ -64,19 +74,19 @@ class _PracticePageState
           .addXP(10);
 
       feedback =
-      "Correct!";
+      "Correct. Your literary intuition grows stronger.";
     }
 
     else {
 
       feedback =
-      "Incorrect.";
+      "Not quite. Nuanced language takes time to master.";
     }
 
     setState(() {});
 
     Future.delayed(
-      const Duration(seconds: 1),
+      const Duration(seconds: 8),
 
           () {
 
@@ -256,6 +266,17 @@ class _PracticePageState
 
               const SizedBox(height: 18),
 
+            Text(
+
+              "$selectedCategory Quiz",
+
+              style: Theme.of(context)
+                  .textTheme
+                  .headlineMedium,
+            ),
+
+            const SizedBox(height: 8),
+
               Text(
                 "Question ${currentQuestion + 1} of ${questions.length}",
 
@@ -295,6 +316,38 @@ class _PracticePageState
               ),
 
               const SizedBox(height: 28),
+
+              SizedBox(
+
+                height: 42,
+
+                child: ListView(
+
+                  scrollDirection:
+                  Axis.horizontal,
+
+                  children: [
+
+                    buildCategoryChip(
+                      "Literary",
+                    ),
+
+                    buildCategoryChip(
+                      "Tone",
+                    ),
+
+                    buildCategoryChip(
+                      "Vocabulary",
+                    ),
+
+                    buildCategoryChip(
+                      "Grammar",
+                    ),
+                  ],
+                ),
+              ),
+
+              const SizedBox(height: 24),
 
               Row(
 
@@ -482,51 +535,87 @@ class _PracticePageState
                         decoration: BoxDecoration(
 
                           color:
-                          feedback == "Correct!"
-                              ? Colors.green
-                              .withOpacity(0.12)
-                              : Colors.red
-                              .withOpacity(0.12),
+                          feedback ==
+                                  "Correct. Your literary intuition grows stronger."
+
+                              ? Colors.green.withOpacity(0.12)
+
+                              : Colors.red.withOpacity(0.12),
 
                           borderRadius:
                           BorderRadius.circular(18),
                         ),
 
-                        child: Row(
+                        child: Column(
+                          crossAxisAlignment:
+                          CrossAxisAlignment.start,
 
                           children: [
 
-                            Icon(
+                            Row(
 
-                              feedback == "Correct!"
-                                  ? Icons.check_circle
-                                  : Icons.cancel,
+                              children: [
 
-                              color:
-                              feedback == "Correct!"
-                                  ? Colors.green
-                                  : Colors.red,
-                            ),
+                                Icon(
 
-                            const SizedBox(width: 12),
+                                  feedback ==
+                                          "Correct. Your literary intuition grows stronger."
 
-                            Expanded(
+                                      ? Icons.check_circle
 
-                              child: Text(
-
-                                feedback,
-
-                                style: TextStyle(
-                                  fontSize: 16,
-
-                                  fontWeight:
-                                  FontWeight.w600,
+                                      : Icons.cancel,
 
                                   color:
-                                  feedback == "Correct!"
+                                  feedback ==
+                                          "Correct. Your literary intuition grows stronger."
+
                                       ? Colors.green
+
                                       : Colors.red,
                                 ),
+
+                                const SizedBox(width: 12),
+
+                                Expanded(
+
+                                  child: Text(
+
+                                    feedback,
+
+                                    style: TextStyle(
+
+                                      fontSize: 16,
+
+                                      fontWeight:
+                                      FontWeight.w600,
+
+                                      color:
+                                      feedback ==
+                                              "Correct. Your literary intuition grows stronger."
+
+                                          ? Colors.green
+
+                                          : Colors.red,
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+
+                            const SizedBox(height: 16),
+
+                            Text(
+
+                              question["explanation"],
+
+                              style: TextStyle(
+
+                                fontSize: 14,
+
+                                height: 1.7,
+
+                                color:
+                                AppColors.textSecondary,
                               ),
                             ),
                           ],
@@ -543,7 +632,100 @@ class _PracticePageState
       ),
     );
   }
-  
+
+  Widget buildCategoryChip(
+    String category) {
+
+  final isSelected =
+      selectedCategory ==
+          category;
+
+  return Padding(
+
+    padding:
+    const EdgeInsets.only(
+      right: 12,
+    ),
+
+    child: GestureDetector(
+
+      onTap: () {
+
+        setState(() {
+
+          selectedCategory =
+              category;
+
+          questions =
+              questionData.where(
+
+                    (question) =>
+
+                question["category"]
+                    ==
+                    selectedCategory,
+
+          ).toList();
+
+          questions.shuffle();
+
+          currentQuestion = 0;
+
+          score = 0;
+
+          feedback = "";
+
+          quizFinished = false;
+        });
+      },
+
+      child: Container(
+
+        padding:
+        const EdgeInsets.symmetric(
+
+          horizontal: 18,
+          vertical: 10,
+        ),
+
+        decoration:
+        BoxDecoration(
+
+          color:
+          isSelected
+
+              ? AppColors.primary
+
+              : Colors.white,
+
+          borderRadius:
+          BorderRadius.circular(
+            999,
+          ),
+        ),
+
+        child: Text(
+
+          category,
+
+          style: TextStyle(
+
+            color:
+            isSelected
+
+                ? Colors.white
+
+                : Colors.black,
+
+            fontWeight:
+            FontWeight.w600,
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
     Widget learningCard({
 
       required String title,

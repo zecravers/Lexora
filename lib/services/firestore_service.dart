@@ -106,4 +106,40 @@ class FirestoreService {
       merge: true,
     ));
   }
+  Future<void> updateXP(
+    int amount,
+  ) async {
+
+    final user =
+        FirebaseAuth
+            .instance
+            .currentUser;
+
+    if (user == null) return;
+
+    final docRef =
+        _firestore
+            .collection("users")
+            .doc(user.uid);
+
+    final snapshot =
+        await docRef.get();
+
+    int currentXP = 0;
+
+    if (snapshot.exists) {
+
+      currentXP =
+          snapshot.data()?["xp"] ?? 0;
+    }
+
+    await docRef.set({
+
+      "xp":
+      currentXP + amount,
+
+    }, SetOptions(
+      merge: true,
+    ));
+  }
 }

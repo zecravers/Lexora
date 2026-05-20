@@ -19,7 +19,73 @@ class _LibraryPageState
   final firestoreService =
       FirestoreService();
 
+  int xp = 0;
+  int savedCount = 0;
+  int quizScore = 0;
+
   String searchQuery = "";
+
+  @override
+  void initState() {
+
+    super.initState();
+
+    loadStats();
+  }
+
+  Future<void> loadStats() async {
+
+    final user =
+        FirebaseAuth
+            .instance
+            .currentUser;
+
+    if (user == null) return;
+
+    final userDoc =
+
+        await FirebaseFirestore
+            .instance
+            .collection("users")
+            .doc(user.uid)
+            .get();
+
+    if (!userDoc.exists) return;
+
+    final insights =
+        await FirebaseFirestore
+            .instance
+            .collection("users")
+            .doc(user.uid)
+            .collection("insights")
+            .get();
+
+    final savedVocabulary =
+
+        await FirebaseFirestore
+            .instance
+            .collection("users")
+            .doc(user.uid)
+            .collection(
+          "savedVocabulary",
+        )
+            .get();
+
+    setState(() {
+
+      xp =
+          userDoc.data()?["xp"] ?? 0;
+
+      quizScore =
+          userDoc.data()?["practiceScore"] ?? 0;
+
+      savedCount =
+
+          insights.docs.length +
+
+          savedVocabulary.docs.length;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -99,7 +165,7 @@ class _LibraryPageState
 
                       title: "XP",
 
-                      value: "450",
+                      value: xp.toString(),
 
                       icon:
                       Icons.auto_awesome,
@@ -113,7 +179,7 @@ class _LibraryPageState
 
                       title: "Saved",
 
-                      value: "24",
+                      value: savedCount.toString(),
 
                       icon:
                       Icons.bookmark,
@@ -127,7 +193,7 @@ class _LibraryPageState
 
                       title: "Quiz",
 
-                      value: "12",
+                      value: quizScore.toString(),
 
                       icon:
                       Icons.quiz,
@@ -189,11 +255,7 @@ class _LibraryPageState
 
                   onRefresh: () async {
 
-                    await Future.delayed(
-                      const Duration(
-                        milliseconds: 700,
-                      ),
-                    );
+                    await loadStats();
                   },
 
                   child: StreamBuilder(
@@ -416,6 +478,8 @@ class _LibraryPageState
                                           filteredDocs[index]
                                               .id,
                                         );
+
+                                        await loadStats();
                                       },
 
                                       icon: const Icon(
